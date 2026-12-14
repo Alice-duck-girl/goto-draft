@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>稿到哪</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css?v=20261214p" />
+        <link rel="stylesheet" href="designer.css?v=20261214p" />
+    </head>
+    <body>
+        <header>
+            <!-- 最上面的小字列（像蝦皮的「賣家中心｜成為賣家」） -->
+            <div class="topbar">
+                <div class="tb-in"><span id="topL"></span><span id="topR"></span></div>
+            </div>
+            <div class="hd">
+                <b class="brand" onclick="go('home')" title="回首頁"
+                    ><img src="logo-icon.png" alt="" /><span>稿到哪</span
+                    ><small>GO TO DRAFT</small></b
+                >
+                <nav id="navL"></nav>
+                <nav id="navR"></nav>
+            </div>
+        </header>
+        <section class="page" id="home">
+            <div class="hx">
+                <!-- 封面底圖：插圖、下方特色和波浪都在圖裡，文字用程式寫在上面 -->
+                <img class="hx-img" src="hero-glass.webp" alt="" aria-hidden="true" />
+
+                <div class="hx-txt">
+                    <svg class="hx-orbit" viewBox="0 0 1815 834" aria-hidden="true">
+                        <g transform="translate(-26 -60)">
+                            <path
+                                class="hx-ring"
+                                d="M235 337C190 336 158 326 165 315C175 290 400 215 610 192C700 182 790 185 780 207C770 235 700 300 620 337"
+                            />
+                            <path
+                                class="hx-spark"
+                                d="M750 166c2 12 6 17 19 19-13 2-17 7-19 19-2-12-6-17-19-19 13-2 17-7 19-19Z"
+                            />
+                        </g>
+                    </svg>
+                    <h1 class="hx-title">稿到哪？</h1>
+                    <p class="hx-lead">報價・簽約・進度，一站搞定</p>
+                    <span class="hx-pill">設計師 × 委託人的專業協作平台</span>
+                    <p class="hx-sub">
+                        從報價、簽約到進度追蹤，<br />設計師與委託人都能清楚掌握每一份創作。
+                    </p>
+                    <form class="hx-search" id="f-hero">
+                        <svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-4-4" /></svg
+                        ><input
+                            name="id"
+                            placeholder="輸入案件編號，例如 A-0001"
+                            required
+                            aria-label="案件編號"
+                        /><input
+                            name="code"
+                            maxlength="3"
+                            placeholder="Email 末 3 碼"
+                            required
+                            aria-label="驗證碼：委託人 Email 的最後 3 個字"
+                            title="驗證碼是委託人 Email 的最後 3 個字（示範：com）"
+                        /><button class="b-peach">
+                            查詢進度
+                            <svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                    </form>
+                    <div class="hx-btns">
+                        <button class="hx-client" onclick="enter('client')">
+                            <svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="9" cy="8" r="3.5" />
+                                <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
+                                <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2" />
+                            </svg>
+                            我是委託人 ›
+                        </button>
+                        <button class="hx-ghost" onclick="go('plans')">
+                            <svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="12" rx="2" />
+                                <path d="M8 20h8M12 16v4" />
+                            </svg>
+                            成為設計師 ›
+                        </button>
+                    </div>
+                    <p class="err" id="heroErr"></p>
+                </div>
+            </div>
+
+            <section class="sec" id="how">
+                <span class="wm" style="left: 30px; top: 10px">GO TO DRAFT</span>
+                <div class="wrap two">
+                    <div class="rv">
+                        <small class="eb">HOW IT WORKS</small>
+                        <h2 class="ttl">使用流程</h2>
+                        <i class="squig"></i>
+                        <p>
+                            設計師填一次報價單，就能產生案件編號，並請委託人線上簽署，之後的進度都由同一個編號查詢。
+                        </p>
+                        <button class="b-lav" onclick="enter('designer')">成為設計師 ›</button>
+                    </div>
+                    <div class="steps rv">
+                        <div class="card">
+                            <b class="no">1</b>
+                            <h3>填寫報價單</h3>
+                            <p>項目、金額、日期與修改次數，填在設計好的格子裡。</p>
+                        </div>
+                        <div class="card">
+                            <b class="no">2</b>
+                            <h3>取得案件編號</h3>
+                            <p>生成報價單網頁，把編號交給委託人。</p>
+                        </div>
+                        <div class="card">
+                            <b class="no">3</b>
+                            <h3>線上簽署</h3>
+                            <p>委託人手寫簽名並勾選同意，狀態變成已簽約。</p>
+                        </div>
+                        <div class="card">
+                            <b class="no">4</b>
+                            <h3>隨時查進度</h3>
+                            <p>設計師更新狀態，委託人輸入編號就看得到。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="feat">
+                <span class="wm" style="right: 20px; bottom: 0">LET'S GO</span>
+                <div class="wrap two flip">
+                    <div class="blob rv">
+                        <span class="demo-tag">範例畫面</span>
+                        <div class="mock">
+                            <b>A-0001　Logo 設計</b>
+                            <div class="stepper">
+                                <div class="st done"><i>✓</i><span>討論中</span></div>
+                                <div class="st done"><i>✓</i><span>已簽約</span></div>
+                                <div class="st now"><i>✎</i><span>設計中</span></div>
+                                <div class="st todo"><i>○</i><span>完成</span></div>
+                            </div>
+                            <div class="ln"></div>
+                            <div class="ln s"></div>
+                            <div class="ln"></div>
+                        </div>
+                        <span class="bub b3">12/1 更新</span>
+                    </div>
+                    <div class="rv">
+                        <small class="eb">FEATURES</small>
+                        <h2 class="ttl">功能介紹</h2>
+                        <i class="squig"></i>
+                        <p>
+                            報價單網頁、線上簽署、進度查詢、Word
+                            合約模板下載。設計師還能上傳封面圖與自我介紹，委託人查詢時就看得到。
+                        </p>
+                        <div class="row-btns">
+                            <button class="b-peach" onclick="go('lookup')">查詢進度 ›</button
+                            ><button class="b-lav" onclick="go('templates')">下載合約模板</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="more">
+                <div class="wrap">
+                    <div class="rv">
+                        <small class="eb">MORE FEATURES</small>
+                        <h2 class="ttl">詢價、聯繫、簽約，一次到位</h2>
+                        <p>
+                            除了報價單和進度查詢，稿到哪也幫設計師和委託人把「找人、聯絡、簽約」串在一起。
+                        </p>
+                    </div>
+                    <div class="feats">
+                        <article class="card feat">
+                            <span class="tag free">免登入</span
+                            ><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <rect class="f4" x="6" y="8" width="30" height="34" rx="4" />
+                                <path d="M12 18h18M12 25h12" />
+                                <circle class="f3" cx="32" cy="31" r="7" />
+                                <path d="M37 36l6 6" />
+                            </svg>
+                            <h3>查詢案件進度</h3>
+                            <p>
+                                委託人輸入案件編號和驗證碼，不用登入就能看到目前進度、更新日期和設計師介紹。
+                            </p>
+                            <button class="b-lav" onclick="go('lookup')">查詢進度 ›</button>
+                        </article>
+                        <article class="card feat">
+                            <span class="tag">需登入</span
+                            ><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <path
+                                    class="f1"
+                                    d="M6 10h26a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-8 6v-6H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z"
+                                />
+                                <path
+                                    class="f2"
+                                    d="M24 22h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-1v5l-6-5h-9a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4Z"
+                                />
+                                <path d="M10 19h16M10 24h10" />
+                            </svg>
+                            <h3>線上詢價・雙方聯繫</h3>
+                            <p>
+                                在「找接案者」挑好設計師，直接填寫詢價表單：需求、預算、參考圖，加上
+                                Email、LINE、電話等聯絡方式。設計師會在案件管理收到新詢價，雙方就能直接聯繫。
+                            </p>
+                            <button class="b-peach" onclick="go('designers')">找接案者 ›</button>
+                        </article>
+                        <article class="card feat">
+                            <span class="tag">需登入</span
+                            ><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <path class="f1" d="M10 4h20l8 8v32H10Z" />
+                                <path d="M16 16h14M16 22h14M16 28h8" />
+                                <path class="f3" d="M24 40c4-6 6 2 9-2s3-5 7-3" />
+                                <circle class="f2" cx="38" cy="10" r="7" />
+                                <path d="M35 10l2 2 4-4" />
+                            </svg>
+                            <h3>線上簽約・互相保障</h3>
+                            <p>
+                                設計師把報價單交給委託人，委託人登入後手寫簽名並勾選同意。簽署後內容就鎖定，金額、截稿日、修改次數白紙黑字，設計師有保障，委託人也安心。免費版設計師每個帳號可以先免費試用
+                                3 次。
+                            </p>
+                            <button class="b-lav" onclick="enter('client')">登入並簽約 ›</button>
+                        </article>
+                    </div>
+                    <p class="mut feats-note">
+                        沒有登入時只能查詢進度；詢價、交換聯絡方式和線上簽約都需要先登入。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 新手教學：委託人、設計師各自怎麼用 -->
+            <section class="sec" id="guide">
+                <div class="wrap">
+                    <div class="rv">
+                        <small class="eb">GETTING STARTED</small>
+                        <h2 class="ttl">第一次用稿到哪？跟著步驟走</h2>
+                        <p>
+                            稿到哪有兩種身分：<b>委託人</b>（想找人設計）和<b>設計師</b>（接案的人）。同一個帳號都能用，註冊後先是委託人，想接案再開通設計師。
+                        </p>
+                    </div>
+                    <div class="guide">
+                        <article class="card guide-col">
+                            <span class="tag free">委託人</span>
+                            <h3>我想找人設計</h3>
+                            <ol class="guide-steps">
+                                <li>
+                                    <b>註冊帳號</b
+                                    ><span>填名稱、Email、密碼就好，不用選身分。</span>
+                                </li>
+                                <li>
+                                    <b>找接案者</b
+                                    ><span>瀏覽設計師的作品、服務項目和價格，不用登入也能看。</span>
+                                </li>
+                                <li>
+                                    <b>填寫詢價表單</b
+                                    ><span
+                                        >寫下需求、預算、期望截稿日，可以附 3 張參考圖，再留下
+                                        Email、LINE 或電話。</span
+                                    >
+                                </li>
+                                <li>
+                                    <b>看報價、線上簽名</b
+                                    ><span
+                                        >設計師開好報價單後，在「我的案件」裡看金額、截稿日、修改次數，同意就手寫簽名。</span
+                                    >
+                                </li>
+                                <li>
+                                    <b>隨時查進度</b
+                                    ><span
+                                        >每個案件都有進度條和設計師備註；沒登入也能用「案件編號＋驗證碼」查。</span
+                                    >
+                                </li>
+                            </ol>
+                            <div class="row-btns">
+                                <button class="b-peach" onclick="go('designers')">找接案者 ›</button
+                                ><button class="b-lav" onclick="go('register')">註冊帳號</button>
+                            </div>
+                        </article>
+                        <article class="card guide-col">
+                            <span class="tag">設計師</span>
+                            <h3>我想接案</h3>
+                            <ol class="guide-steps">
+                                <li>
+                                    <b>開通設計師</b
+                                    ><span
+                                        >點上方小字「成為設計師」，選你的身分（也能自訂），再選免費版、Pro
+                                        版或商業版。</span
+                                    >
+                                </li>
+                                <li>
+                                    <b>寫介紹、上架服務</b
+                                    ><span
+                                        >上傳封面圖、寫自我介紹，再把服務項目、起始價格和範例圖放上去。</span
+                                    >
+                                </li>
+                                <li>
+                                    <b>回覆詢價、開報價單</b
+                                    ><span
+                                        >「案件管理」會出現新的詢價（紅色數字提醒），回覆後一鍵轉成報價單。</span
+                                    >
+                                </li>
+                                <li>
+                                    <b>請委託人簽名</b
+                                    ><span
+                                        >委託人線上手寫簽名，簽完內容就鎖定。免費版每個帳號前 3
+                                        次免費試用，之後改用合約模板；Pro／商業版不限次數。</span
+                                    >
+                                </li>
+                                <li>
+                                    <b>更新進度、寫備註</b
+                                    ><span
+                                        >每完成一個階段就更新狀態，並在「給委託人的備註」寫下下一步，對方馬上看得到。</span
+                                    >
+                                </li>
+                            </ol>
+                            <div class="row-btns">
+                                <button class="b-peach" onclick="go('plans')">成為設計師 ›</button
+                                ><button class="b-lav" onclick="designerLogin()">設計師登入</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec band" id="prog">
+                <div class="wrap prog">
+                    <div class="rv">
+                        <small class="eb">PROGRESS</small>
+                        <h2 class="ttl">進度查詢</h2>
+                        <i class="squig"></i>
+                        <p>輸入案件編號和驗證碼，就能看到設計師的介紹、目前的進度與更新日期。</p>
+                        <button class="b-peach" onclick="go('lookup')">查詢進度 ›</button>
+                    </div>
+                    <div class="designer card demo-wrap rv">
+                        <span class="demo-tag">範例畫面</span>
+                        <div class="cover"></div>
+                        <div class="d-body">
+                            <div class="avatar">稿</div>
+                            <div>
+                                <h3>設計師名稱 <span class="chip">設計師</span></h3>
+                                <p>封面圖與自我介紹會顯示在這裡。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="who">
+                <div class="wrap rv">
+                    <small class="eb">WHO IT'S FOR</small>
+                    <h2 class="ttl">誰適合用</h2>
+                    <i class="squig"></i>
+                    <div class="tiles">
+                        <button class="t t1" onclick="go('designers', 'graphic')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <path
+                                    class="f1"
+                                    d="M24 6C13 6 6 14 6 23c0 9 7 15 15 15 3 0 4-2 3-4s0-4 3-4h5c6 0 10-4 10-9C42 12 34 6 24 6Z"
+                                />
+                                <circle class="f2" cx="15" cy="21" r="3" />
+                                <circle class="f3" cx="21" cy="13" r="3" />
+                                <circle class="f4" cx="31" cy="14" r="3" /></svg
+                            ><b>平面設計師</b><small>瀏覽接案者 ›</small></button
+                        ><button class="t t2" onclick="go('designers', 'illust')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <path class="f3" d="M10 38l3-10L32 9l7 7-19 19Z" />
+                                <path d="M28 13l7 7M13 28l7 7" /></svg
+                            ><b>插畫師</b><small>瀏覽接案者 ›</small></button
+                        ><button class="t t3" onclick="go('designers', 'brand')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <path class="f2" d="M8 10h16l16 16-14 14L10 24Z" />
+                                <circle cx="17" cy="18" r="3" /></svg
+                            ><b>品牌／Logo 設計</b><small>瀏覽接案者 ›</small>
+                        </button>
+                        <button class="t t4" onclick="go('designers', 'web')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <rect class="f4" x="6" y="9" width="36" height="24" rx="4" />
+                                <path d="M18 41h12M24 33v8M15 24l5-5 4 4 6-6" /></svg
+                            ><b>網頁設計師</b><small>瀏覽接案者 ›</small></button
+                        ><button class="t t6" onclick="go('designers', 'custom')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <rect class="f4" x="7" y="20" width="34" height="22" rx="3" />
+                                <rect class="f1" x="4" y="13" width="40" height="8" rx="3" />
+                                <path d="M24 13v29" />
+                                <path
+                                    class="f3"
+                                    d="M24 13c-3-6-11-8-11-2 0 3 6 2 11 2Zm0 0c3-6 11-8 11-2 0 3-6 2-11 2Z"
+                                /></svg
+                            ><b>客製化商品</b><small>瀏覽接案者 ›</small></button
+                        ><button class="t t7" onclick="go('designers', 'handmade')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <circle class="f2" cx="20" cy="22" r="13" />
+                                <path
+                                    d="M10 15c6 3 14 3 20 0M8 25c7 3 17 3 24 0M17 9.5c-3 8-3 17 1 25.5"
+                                />
+                                <path class="f3" d="M31 31l10 10" />
+                                <circle class="f1" cx="41" cy="41" r="2.5" /></svg
+                            ><b>手作</b><small>瀏覽接案者 ›</small></button
+                        ><button class="t t5" onclick="go('lookup')">
+                            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+                                <circle class="f1" cx="19" cy="15" r="7" />
+                                <path d="M6 40c1-8 6-12 13-12 2 0 4 .4 5.5 1" />
+                                <circle class="f3" cx="33" cy="32" r="6" />
+                                <path d="M37.5 36.5l5 5" /></svg
+                            ><b>想查進度的委託人</b><small>查詢案件進度 ›</small>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 成為設計師（方案卡由 js/main.js 依 PLANS 產生） -->
+            <section class="sec" id="join">
+                <div class="wrap join rv">
+                    <div class="join-txt">
+                        <small class="eb">FOR DESIGNERS</small>
+                        <h2 class="ttl">成為設計師</h2>
+                        <p>
+                            同一個帳號就能接案。選一個方案開通後，最上面的小字列就能切換「設計師中心」，報價單、線上簽約、進度更新都在設計師中心完成。
+                        </p>
+                        <div class="row-btns">
+                            <button class="b-peach" onclick="go('plans')">成為設計師 ›</button>
+                            <button class="b-lav" onclick="designerLogin()">設計師登入</button>
+                        </div>
+                    </div>
+                    <div class="join-plans" id="joinPlans"></div>
+                </div>
+            </section>
+
+            <!-- 常見問題 -->
+            <section class="sec" id="faq">
+                <div class="wrap faq-wrap">
+                    <div class="rv">
+                        <small class="eb">FAQ</small>
+                        <h2 class="ttl">常見問題</h2>
+                        <p>還有疑問？這裡整理了大家最常問的幾件事。</p>
+                    </div>
+                    <div class="faq">
+                        <details class="card">
+                            <summary>委託人一定要註冊嗎？</summary>
+                            <p>
+                                只查進度不用。輸入案件編號和驗證碼（你 Email 的最後 3
+                                個字）就能看。想詢價、看報價單或線上簽名，才需要註冊登入。
+                            </p>
+                        </details>
+                        <details class="card">
+                            <summary>同一個帳號可以同時當委託人和設計師嗎？</summary>
+                            <p>
+                                可以。開通設計師方案後，點最上方小字的「切換到設計師中心」就能切換，切回來也是一樣的位置。
+                            </p>
+                        </details>
+                        <details class="card">
+                            <summary>免費版和付費方案差在哪？</summary>
+                            <p>
+                                免費版每筆成交收 1.5% 服務費、最多上架 3 項服務；線上簽約每個帳號<b
+                                    >前 3 次免費試用</b
+                                >（試用也照樣收 1.5%），用完後改下載合約模板列印簽名。Pro 版
+                                NT$99／月、商業版
+                                NT$299／月線上簽約不限次數、不收服務費、服務數量不限。
+                            </p>
+                        </details>
+                        <details class="card">
+                            <summary>簽名之後還能改內容嗎？</summary>
+                            <p>
+                                不行。委託人簽名後，報價單的金額、截稿日、修改次數就鎖定，避免之後各說各話。真的要改，請重新開一張報價單。
+                            </p>
+                        </details>
+                        <details class="card">
+                            <summary>設計師備註是什麼？</summary>
+                            <p>
+                                設計師寫給委託人的一段話，例如「初稿 12/10
+                                寄出」。委託人查進度時，會在進度條下面看到。
+                            </p>
+                        </details>
+                        <details class="card">
+                            <summary>資料存在哪裡？</summary>
+                            <p>
+                                這是學習專題的示範網站，資料只存在你自己的瀏覽器（localStorage），換電腦或清除瀏覽資料就會不見。
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <main>
+            <!-- 註冊 -->
+            <section class="page" id="register" hidden>
+                <form class="card form" id="f-reg">
+                    <h2>註冊帳號</h2>
+                    <p class="mut">
+                        註冊後就是委託人帳號，可以詢價、簽約、看進度。想接案的話，再到「成為設計師」選一個方案，同一個帳號就能切換身分。
+                    </p>
+                    <label>顯示名稱<input name="name" required /></label>
+                    <label>Email<input name="email" type="email" required /></label>
+                    <label>密碼（至少 6 個字）<input name="pw" type="password" required /></label>
+                    <label>確認密碼<input name="pw2" type="password" required /></label>
+                    <p class="err" id="regErr"></p>
+                    <button class="b-peach">註冊</button>
+                    <p>
+                        已有帳號？<a
+                            href="#"
+                            onclick="
+                                go('login');
+                                return false;
+                            "
+                            >前往登入</a
+                        >
+                    </p>
+                </form>
+            </section>
+
+            <!-- 登入 -->
+            <section class="page" id="login" hidden>
+                <form class="card form" id="f-login">
+                    <h2 id="loginTitle">委託人登入</h2>
+                    <p class="mut" id="loginHint"></p>
+                    <label>Email<input name="email" type="email" required /></label>
+                    <label>密碼<input name="pw" type="password" required /></label>
+                    <p class="err" id="loginErr"></p>
+                    <button class="b-peach">登入</button>
+                    <p>
+                        還沒有帳號？<a
+                            href="#"
+                            onclick="
+                                go('register');
+                                return false;
+                            "
+                            >前往註冊</a
+                        >
+                    </p>
+                    <p class="mut">
+                        示範帳號（密碼都是 123456）<br />委託人：xiaomei@example.com<br />設計師 Pro
+                        版：demo@demo.com、bunny@demo.com<br />設計師免費版：web@demo.com<br />設計師商業版：wood@demo.com
+                    </p>
+                </form>
+            </section>
+
+            <!-- 成為設計師：三種方案（內容由 js/account.js 產生） -->
+            <section class="page" id="plans" hidden></section>
+
+            <!-- 案件列表 -->
+            <section class="page" id="list" hidden>
+                <div class="bar">
+                    <h2>案件管理</h2>
+                    <select id="filter"></select>
+                    <button class="b-mint" onclick="go('new')">＋ 新增案件</button>
+                </div>
+                <div id="planBar"></div>
+                <div id="inqBox"></div>
+                <div class="grid" id="cards"></div>
+            </section>
+
+            <!-- 新增案件（報價單表單） -->
+            <section class="page" id="new" hidden>
+                <form class="card form wide" id="f-new">
+                    <h2>新增案件・填寫報價單</h2>
+                    <div class="two">
+                        <label>委託人名稱<input name="cname" required /></label>
+                        <label
+                            >委託人 Email（查詢驗證用）<input name="cemail" type="email" required
+                        /></label>
+                    </div>
+                    <label>案件名稱<input name="title" required /></label>
+                    <label>委託內容說明<textarea name="desc" rows="3"></textarea></label>
+                    <h3>報價項目</h3>
+                    <div id="items"></div>
+                    <button type="button" class="b-lav" onclick="addRow()">＋ 新增一列</button>
+                    <label
+                        >加急費倍率（選 ×2、×3，或自行輸入；不加急請留空）<input
+                            name="rush"
+                            type="number"
+                            min="1"
+                            step="0.1"
+                            list="rushList"
+                            placeholder="例如 2"
+                    /></label>
+                    <datalist id="rushList">
+                        <option value="2">×2</option>
+                        <option value="3">×3</option>
+                    </datalist>
+                    <p class="total">
+                        小計 NT$ <span id="sub">0</span>　加急費 + NT$ <span id="rushAmt">0</span
+                        ><br />合計：NT$ <span id="total">0</span>
+                    </p>
+                    <div class="two">
+                        <label>委託開始日<input name="start" type="date" required /></label>
+                        <label>設計開始日<input name="dstart" type="date" /></label>
+                    </div>
+                    <div class="two">
+                        <label>截稿日<input name="end" type="date" required /></label>
+                        <label
+                            >約定修改次數<input
+                                name="rev"
+                                type="number"
+                                min="0"
+                                max="3"
+                                value="2"
+                                required
+                        /></label>
+                    </div>
+                    <label>付款方式<input name="pay" value="訂金 50%，完稿後付尾款" /></label>
+                    <label>備註<input name="note" /></label>
+                    <p class="err" id="newErr"></p>
+                    <div class="row-btns">
+                        <button class="b-lav" value="draft">儲存草稿</button>
+                        <button class="b-peach" value="go">生成報價單</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 案件詳情（設計師） -->
+            <section class="page" id="detail" hidden></section>
+
+            <!-- 合約模板 -->
+            <section class="page" id="templates" hidden>
+                <h2>合約模板下載</h2>
+                <div class="grid" id="tpl"></div>
+                <p class="mut">範本僅供參考，正式使用請諮詢專業人士。</p>
+            </section>
+
+            <!-- 委託人查詢 -->
+            <section class="page" id="lookup" hidden>
+                <form class="card form wide" id="f-look">
+                    <h2>快速查詢案件進度</h2>
+                    <div class="searchbar">
+                        <svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-4-4" />
+                        </svg>
+                        <input name="id" placeholder="輸入案件編號（例如 A-0001）" required />
+                        <input name="code" maxlength="3" placeholder="驗證碼" required />
+                        <button class="b-peach">查詢進度</button>
+                    </div>
+                    <p class="err" id="lookErr"></p>
+                    <p class="mut">驗證碼是委託人 Email 的最後 3 個字。示範：A-0001，驗證碼 com</p>
+                    <p class="mut">
+                        快速查詢只顯示進度，不含報價單與合約。想看合約或簽署，請登入委託人身分。
+                    </p>
+                </form>
+            </section>
+
+            <!-- 委託人案件頁 -->
+            <section class="page" id="client" hidden></section>
+
+            <!-- 我的介紹（設計師） -->
+            <section class="page" id="profile" hidden>
+                <form class="card form wide" id="f-prof">
+                    <h2>我的介紹</h2>
+                    <p class="mut">委託人查詢案件時，會看到這裡的封面圖與介紹。</p>
+                    <div class="cover empty-cover" id="coverPrev"></div>
+                    <div class="row-btns">
+                        <label class="filebtn b-lav"
+                            >上傳封面圖<input type="file" id="coverFile" accept="image/*" hidden
+                        /></label>
+                        <button type="button" class="b-lav" onclick="rmCover()">移除封面</button>
+                    </div>
+                    <label
+                        >設計師身分<select name="job"></select
+                        ><input
+                            name="jobOther"
+                            placeholder="自己輸入，例如：刺繡職人、攝影師"
+                            maxlength="12"
+                            hidden
+                    /></label>
+                    <div class="two">
+                        <label
+                            >聯絡 Email<input
+                                name="cmail"
+                                type="email"
+                                placeholder="委託人要聯絡你的 Email" /></label
+                        ><label
+                            >LINE ID（選填）<input name="line" placeholder="例如 goto-draft"
+                        /></label>
+                    </div>
+                    <p class="mut">聯絡方式只有登入的委託人看得到。</p>
+                    <label
+                        >自我介紹（最多 300 字）<textarea
+                            name="bio"
+                            rows="5"
+                            maxlength="300"
+                        ></textarea>
+                    </label>
+                    <p class="err" id="profErr"></p>
+                    <p class="ok" id="profOk"></p>
+                    <button class="b-peach">儲存</button>
+                </form>
+            </section>
+
+            <!-- 新增頁面（內容由 script.js 產生） -->
+            <section class="page" id="services" hidden></section>
+            <section class="page" id="designers" hidden></section>
+            <section class="page" id="pub" hidden></section>
+            <section class="page" id="inquiry" hidden></section>
+            <section class="page" id="myCases" hidden></section>
+            <section class="page" id="case" hidden></section>
+
+            <!-- 簽署頁 -->
+            <section class="page" id="sign" hidden>
+                <div id="signQuote"></div>
+                <form class="card form wide" id="f-sign">
+                    <h2>線上簽署</h2>
+                    <label>簽署人姓名<input name="name" required /></label>
+                    <p>請在下方簽名：</p>
+                    <canvas id="pad" width="600" height="200"></canvas>
+                    <button type="button" class="b-lav" onclick="clearPad()">清除重簽</button>
+                    <label class="chk"
+                        ><input type="checkbox" name="ok" /> 我已閱讀並同意以上內容</label
+                    >
+                    <p class="err" id="signErr"></p>
+                    <button class="b-peach">確認簽署</button>
+                    <p class="mut">本專題為功能示範，簽署的法律效力請諮詢專業人士。</p>
+                </form>
+            </section>
+        </main>
+        <div class="fwave"></div>
+        <footer>
+            <div class="ft">
+                <div class="fb">
+                    <img src="logo-icon.png" alt="" /><b>稿到哪</b><small>GO TO DRAFT</small>
+                </div>
+                <div class="fi">
+                    <p>設計師與委託人之間的溝通橋樑</p>
+                    <p>專題示範網站，資料只存在你的瀏覽器</p>
+                </div>
+                <div class="fl">
+                    <a
+                        href="#"
+                        onclick="
+                            goSec('how');
+                            return false;
+                        "
+                        >使用流程</a
+                    ><a
+                        href="#"
+                        onclick="
+                            goSec('feat');
+                            return false;
+                        "
+                        >功能介紹</a
+                    ><a
+                        href="#"
+                        onclick="
+                            goSec('prog');
+                            return false;
+                        "
+                        >進度查詢</a
+                    >
+                    <a
+                        href="#"
+                        onclick="
+                            clientLogin();
+                            return false;
+                        "
+                        >委託人登入</a
+                    ><a
+                        href="#"
+                        onclick="
+                            designerLogin();
+                            return false;
+                        "
+                        >設計師登入</a
+                    ><a
+                        href="#"
+                        onclick="
+                            go('plans');
+                            return false;
+                        "
+                        >成為設計師</a
+                    >
+                </div>
+            </div>
+            <p class="cp">Copyright © 2026 稿到哪 GO TO DRAFT. 學習專題示範</p>
+        </footer>
+        <script src="js/tools.js?v=20261214p"></script>
+        <script src="js/demo.js?v=20261214p"></script>
+        <script src="js/data.js?v=20261214p"></script>
+        <script src="js/nav.js?v=20261214p"></script>
+        <script src="js/shared.js?v=20261214p"></script>
+        <script src="js/account.js?v=20261214p"></script>
+        <script src="js/designer-cases.js?v=20261214p"></script>
+        <script src="js/designer-profile.js?v=20261214p"></script>
+        <script src="js/client.js?v=20261214p"></script>
+        <script src="js/find.js?v=20261214p"></script>
+        <script src="js/templates.js?v=20261214p"></script>
+        <script src="js/main.js?v=20261214p"></script>
+        <script src="fx.js?v=20261214p"></script>
+    </body>
+</html>

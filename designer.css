@@ -1,0 +1,121 @@
+/* =========================================================
+   designer.css：設計師身分的深藍色主題
+   只在 <body class="designer-theme"> 時生效（設計師頁面、成為設計師頁）
+   委託人頁面維持 style.css 原本的樣子
+   顏色全部是變數：只改這裡的 token，元件就會跟著換色
+   ========================================================= */
+@media screen {
+    body.designer-theme {
+        /* Neutral 中性色：深藍底、淺色字 */
+        --n-0: #131c40; /* 卡片 */
+        --n-50: #0a1029; /* 頁面底色 */
+        --n-100: #222e5a; /* 分隔線 */
+        --n-200: #2e3b6e; /* 輸入框框線 */
+        --n-400: #56639a;
+        --n-600: #a4afd6; /* 次要文字 */
+        --n-900: #edf0fc; /* 主要文字 */
+        /* Primary 主色：冷調的霧藍 */
+        --p-50: #1a2551;
+        --p-100: #283670;
+        --p-300: #7f95e8;
+        --p-500: #93a9ff;
+        --p-600: #b6c5ff;
+        --p-700: #d3dcff;
+        --b-50: #151f48;
+        --b-100: #24316a;
+        --b-300: #5d74d6;
+        --b-600: #6f8bff;
+        --b-900: #e4e9ff;
+        /* Semantic 語意色 */
+        --danger: #ff8fa8;
+        --danger-bg: #3a1830;
+        --danger-line: #6b2a48;
+        --badge: #e5486e;
+        --success: #7adbb2;
+        --success-bg: #12352e;
+        /* 元件用 token */
+        --on-accent: #0a1029; /* 亮色按鈕上的字 */
+        --accent-fill: linear-gradient(135deg, #b6c5ff, #8ea4ff); /* 主要按鈕 */
+        --accent-fill-hover: linear-gradient(135deg, #cbd6ff, #a3b5ff);
+        --field: #0d1534; /* 輸入框底色 */
+        --line-soft: rgba(255, 255, 255, 0.07); /* 卡片細亮邊 */
+        --glow: rgba(147, 169, 255, 0.18);
+        --header-bg: rgba(10, 16, 41, 0.84);
+        --topbar: #060b1f;
+        --sh-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.28);
+        --sh-2: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 56px rgba(0, 0, 0, 0.45);
+        background:
+            radial-gradient(900px 520px at 85% -10%, var(--glow), transparent 60%),
+            radial-gradient(700px 480px at -10% 30%, rgba(91, 75, 213, 0.16), transparent 60%),
+            var(--n-50) fixed;
+        color: var(--n-900);
+    }
+
+    /* 導覽列 */
+    body.designer-theme header {
+        background: var(--header-bg);
+        border-bottom-color: var(--line-soft);
+    }
+    body.designer-theme .brand img {
+        filter: drop-shadow(0 0 12px var(--glow));
+    }
+
+    /* 卡片：細細的亮邊＋深色陰影 */
+    body.designer-theme .card,
+    body.designer-theme .plan,
+    body.designer-theme .quote {
+        border-color: var(--line-soft);
+    }
+    body.designer-theme .card[onclick]:hover {
+        border-color: var(--p-300);
+    }
+    body.designer-theme .card.fx-tilt::after {
+        background: radial-gradient(
+            circle at var(--gx, 50%) var(--gy, 50%),
+            var(--glow),
+            transparent 55%
+        );
+    }
+
+    /* 輸入框比卡片再深一點，比較有層次 */
+    body.designer-theme input,
+    body.designer-theme select,
+    body.designer-theme textarea,
+    body.designer-theme canvas {
+        background: var(--field);
+    }
+    body.designer-theme input:focus,
+    body.designer-theme select:focus,
+    body.designer-theme textarea:focus {
+        box-shadow: 0 0 0 4px var(--glow);
+    }
+    body.designer-theme input[type="date"] {
+        color-scheme: dark;
+    }
+
+    /* 按鈕 */
+    body.designer-theme .b-peach {
+        background: var(--accent-fill);
+        border-color: transparent;
+        box-shadow: 0 8px 24px var(--glow);
+    }
+    body.designer-theme .b-peach:hover {
+        background: var(--accent-fill-hover);
+    }
+    body.designer-theme .b-mint {
+        background: var(--b-900);
+        border-color: var(--b-900);
+    }
+    body.designer-theme .b-lav {
+        background: transparent;
+    }
+    body.designer-theme .b-lav:hover {
+        border-color: var(--p-500);
+        background: var(--p-50);
+    }
+
+    /* 頁尾維持原本的深藍 */
+    body.designer-theme footer {
+        --n-0: #ffffff;
+    }
+}
